@@ -1,0 +1,4 @@
+# Store and check out every file byte for byte. The live pages use LF line endings;
+# without this, Git for Windows would convert them to CRLF on checkout and every line
+# would show as changed.
+* -text

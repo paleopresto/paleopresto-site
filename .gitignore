@@ -1,0 +1,22 @@
+# Data folders: they live on the server only and are uploaded with tar (see README).
+# git never adds, changes or deletes anything matched here, on a laptop or on the server.
+
+# Rendered reconstructions: one folder per dataset
+/images/*
+!/images/overview/
+!/images/ipcc_ar6_region_coords.txt
+
+/proxies/
+/proxy_images/
+/education/
+/testing/
+
+# Upload archives and local clutter
+*.tar
+*.tar.gz
+*.tgz
+/www/
+/cp-20-2663-2024.pdf
+__pycache__/
+.DS_Store
+Thumbs.db

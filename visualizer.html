@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang='en'>
+
+  <head>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0LLCHN8SZ5"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-0LLCHN8SZ5');
+    </script>
+
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/d3/5.7.0/d3.min.js"></script>
+
+    <!-- Code from template starts here -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>PReSto - Visualizer</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="all,follow">
+    <!-- Google fonts-->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,700">
+    <!-- Swiper slider-->
+    <link rel="stylesheet" href="vendor/swiper/swiper-bundle.min.css">
+    <!-- Choices.js [Custom select]-->
+    <link rel="stylesheet" href="vendor/choices.js/public/assets/styles/choices.css">
+    <!-- Theme stylesheet-->
+    <link rel="stylesheet" href="css/style.default.css" id="theme-stylesheet">
+    <!-- Custom stylesheet - for your changes-->
+    <link rel="stylesheet" href="css/custom.css">
+    <!-- Favicon and apple touch icons-->
+    <link rel="shortcut icon" href="img/favicon.png" type="image/x-icon">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="57x57" href="img/apple-touch-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="img/apple-touch-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="img/apple-touch-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="img/apple-touch-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="img/apple-touch-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="img/apple-touch-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="img/apple-touch-icon-152x152.png">
+    <!-- Tweaks for older IEs--><!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
+        <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script><![endif]-->
+    <!-- JavaScript files-->
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="vendor/waypoints/lib/noframework.waypoints.js"></script>
+    <script src="vendor/swiper/swiper-bundle.min.js"></script>
+    <script src="vendor/choices.js/public/assets/scripts/choices.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <!-- FontAwesome CSS - loading as last, so it doesn't block rendering-->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.1/css/all.css" integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" crossorigin="anonymous">
+    <!-- Code from template ends here -->
+
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css"
+        integrity="sha256-kLaT2GOSpHechhsozzB+flnD+zUyjE2LlfWPgU04xyI="
+        crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"
+        integrity="sha256-WBkoXOwTeyKclOHuWtc+i2uENFpDZ9YPdf5Hf+D7ewM="
+        crossorigin=""/></script>
+    <style>
+      body {
+          font-family: Ariel, Helvetica, sans-serif;
+          margin: 0;
+      }
+      area {
+        cursor: pointer;
+      }
+      #header {
+        background-color: steelblue;
+        font-size: 2em;
+        padding-top: 5px;
+        padding-bottom: 5px;
+      }
+      #options {
+        position: relative;
+        background-color: lightsteelblue;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        z-index: 2;
+      }
+      #map {
+        position: fixed;
+        top:130px;
+        bottom:30px;
+        left:0px;
+        right:0px;
+        z-index: 1;
+      }
+      #colorbar {
+        position: fixed;
+        bottom:30px;
+        left:0px;
+        width:500px;
+        z-index: 1;
+      }
+      #info_panel {
+        position: fixed;
+        bottom:99px;
+        left:0px;
+        height:102px;
+        z-index: 1;
+      }
+      #footer {
+        position: fixed;
+        height:30px;
+        bottom:0px;
+        left:0px;
+        right:0px;
+        z-index: 1;
+      }
+      .button {
+        background-color: lightgray;
+        box-shadow: none;
+        border: 0;
+        border-radius: 0px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        cursor: pointer;
+      }
+      .modal {
+        display: none;
+        position: fixed;
+        padding-top: 100px;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgb(0,0,0);
+        background-color: rgba(0,0,0,0.2);
+        z-index: 3;
+      }
+      .modal_content {
+        position: relative;
+        background-color: Snow;
+        padding: 50px;
+        width: 80%;
+        margin: auto;
+        font-size: 18px;
+      }
+      .close_button {
+        float: right;
+        color: black;
+        font-size: 28px;
+        cursor: pointer;
+      }
+      .modal_dataset {
+        display: none;
+        position: fixed;
+        padding-top: 150px;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgb(0,0,0);
+        background-color: rgba(0,0,0,0.2);
+        z-index: 3;
+      }
+      .modal_content_dataset {
+        position: relative;
+        background-color: white;
+        padding: 50px;
+        width: 70%;
+        margin: auto;
+        font-size: 18px;
+      }
+      .close_button_dataset {
+        float: right;
+        color: black;
+        font-size: 28px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+
+
+  <!-- Code from template starts here -->
+      <div class="top-bar py-0" id="topBar" style="background: #555"></div>
+      <!-- Navbar Sticky-->
+      <header class="nav-holder make-sticky">
+        <div class="navbar navbar-light bg-white navbar-expand-lg py-0" id="navbar">
+          <div class="container py-3 py-lg-0 px-lg-0">
+            <!-- Navbar brand--><a class="navbar-brand" href="/"><img class="d-none d-md-inline-block" src="img/logo.png" alt="Universal logo"><img class="d-inline-block d-md-none" src="img/logo-small.png" alt="Universal logo"><span class="sr-only">Universal - go to homepage</span></a> <!-- TODO: Update the logo. -->
+            <!-- Navbar toggler-->
+            <button class="navbar-toggler text-primary border-primary" type="button" data-bs-toggle="collapse" data-bs-target="#navigationCollapse" aria-controls="navigationCollapse" aria-expanded="false" aria-label="Toggle navigation"><span class="sr-only">Toggle navigation</span><i class="fas fa-align-justify"></i></button>
+            <!-- Collapsed Navigation    -->
+            <div class="collapse navbar-collapse" id="navigationCollapse">
+              <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <a class="nav-link" href="/">Home</a>
+                <!-- megamenu [features]-->
+                <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" id="featuresMegamenu" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Reconstructions</a>
+                  <ul class="dropdown-menu megamenu p-4" aria-labelledby="featuresMegamenu">
+                    <li class="nav-item"><a class="nav-link-sub py-2 text-uppercase" href="holocene.html">Holocene</a></li>
+                    <li class="nav-item"><a class="nav-link-sub py-2 text-uppercase" href="common_era.html">Common Era</a></li>
+                  </ul>
+                </li>
+                <!-- megamenu [portfolio]-->
+                <a class="nav-link" href="custom.html">Custom</a>
+                <a class="nav-link" href="analysis.html">Analysis</a>
+                <a class="nav-link" href="education.html">Education</a>
+                <a class="nav-link" href="about.html">About Us</a>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </header>
+    <!-- Code from template ends here -->
+
+
+    <!-- This is the menu, where all options are selected. -->
+    <section id='options'>
+        <center>
+        <output id="header_dataset_name"></output>
+        <!-- Select the version, climate variable, and quantity. -->
+        <select class="btn btn-secondary" id="version_select"  onchange="update_map_and_regional_ts()"></select>
+        <select class="btn btn-secondary" id="variable_select" onchange="update_map_and_regional_ts()"></select>
+        <select class="btn btn-secondary" id="quantity_select" onchange="update_map_and_regional_ts()"></select>
+        <!-- Select the time shown in the map. -->
+        <label for="time_select">Time:</label>
+        <input id="time_select" type="range" name="time_slider" style="width:30%" min="0" max="2000" value="2000" step="1" class="slider" onchange="update_map()" oninput="this.nextElementSibling.value = this.value">
+        <output id='time_display'></output>
+        <div id="time_units" style="display:inline"></div>
+        <!-- Make buttons to change the time. -->
+        <button class="btn btn-primary" id="time_decrease" onClick="time_decrease()"><</button>
+        <button class="btn btn-primary" id="time_increase" onClick="time_increase()">></button>
+        <!-- Open the modal to show information. -->
+        <label for="info_button"></label>
+        <button class="btn btn-info" id='info_button'>Info</button>
+      </center>
+    </section>
+
+    <!-- A modal pop-up containing information -->
+    <div id="info_modal" class="modal">
+      <div class="modal_content">
+        <span class="close_button">&times;</span>
+        <p><center><b>Paleoclimate Data Visualizer</b></center></p>
+        <hr>
+        <div id="modal_dataset_name"></div>
+        <div id="modal_dataset_details"></div>
+        <p><b>Source: </b><a id="modal_dataset_link" target="_blank" rel="noopener noreferrer" href=""></a></p>
+        <p><b>To navigate the data:</b></p>
+        <ul>
+          <li>Use the menu bar at the top.</li>
+          <li>To change the year incrementally, use the arrow buttons next to the slider. Or click on the year slider and then use the left and right directional keys on your keyboard.</li>
+          <li>Use your mouse to zoom and pan the map.</li>
+          <li>Click anywhere on the map to see a interactive time series at the closest available location.</li>
+          <li>For some data sets, click the "layers" symbol in the upper right to see additional data:</li>
+          <ul>
+            <li>Reconstruction, regional means: Click anywhere in a region to see a regional mean.</li>
+          </ul>
+        </ul>
+        <p style="font-size:12px"><b>Additional notes:</b></p>
+        <ul>
+          <li style="font-size:12px">A reference period may have been removed from the reconstruction for display purposes.</li> 
+          <li style="font-size:12px">The original reconstruction may have more locations than are selectable here.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- A modal pop-up to tell users to select a valid dataset -->
+    <div id="dataset_modal" class="modal_dataset">
+      <div class="modal_content_dataset">
+        <span class="close_button_dataset">&times;</span>
+        <p><center><b>Select a valid dataset</b></center></p>
+        <hr>
+        <p>Invalid choice of dataset. Defaulting to Holocene DA. Choose a different dataset by navigating to it from the main page: <a href="https://paleopresto.com">PaleoPresto.com</a>.</p>
+      </div>
+    </div>
+
+    <!-- The map image shows up here. -->
+    <div id="map"></div>
+    <img id="info_panel" src="" alt="information panel">
+    <img id="colorbar" src="" alt="colorbar">
+
+
+    <!-- Scripts to make the interactive elements of the page work. -->
+    <script>
+      
+      // Get the filename
+      var url_string = window.location.search;
+      var url_vars = new URLSearchParams(url_string);
+      var dataset = url_vars.get('dataset');
+
+      // If the dataset choice was not valid, default to daholocene
+      var datasets_valid = ['daholocene','presto_daholocene','lgmr','kaufman2020','presto_temp12k','lmr','presto2k','phyda','neukom2019','era20c','era5','holocenehydro','damp21ka','nada','owda','mada','sada','anzda','erda','mxda','naspa','lmr_seasonal'];
+      if (datasets_valid.includes(url_vars.get('dataset')) == false) {
+          dataset = 'daholocene';
+      }
+
+      // Set initial variables
+      if (dataset == 'daholocene') {
+          var dataset_name         = 'Holocene DA';                       // Name of the dataset
+          var dataset_link         = 'https://zenodo.org/record/6426332'; // Link to the original data
+          var versions_available   = ['1_0_0'];                           // A list of all version numbers
+          var variables_available  = ['tas'];                             // A list of all variables
+          var quantities_available = ['annual'];                          // A list of all seasonalities
+          var time_min             = -11995;                              // Oldest age/year (ages BP are negative)
+          var time_max             = -5;                                  // Newest age/year (ages BP are negative)
+          var time_step            = 10;                                  // Time step
+          var time_units           = 'yr BP';                             // Time units
+          var regional_means       = true;                                // Does the data have regional means?
+      } else if (dataset == 'presto_daholocene') {
+          var dataset_name         = 'presto-Holocene DA';
+          var dataset_link         = 'https://github.com/paleopresto/presto-HoloceneDA-run-presto12k-0_1_0';
+          var versions_available   = ['0_1_0'];
+          var variables_available  = ['tas'];
+          var quantities_available = ['annual'];
+          var time_min             = -11995;
+          var time_max             = -5;
+          var time_step            = 10;
+          var time_units           = 'yr BP';
+          var regional_means       = true;
+      } else if (dataset == 'holocenehydro') {
+          var dataset_name         = 'Holocene Hydroclimate';
+          var dataset_link         = 'https://github.com/clhancock/HoloceneHydroclimate';
+          var versions_available   = ['1_0_0'];
+          var variables_available  = ['hydro','tas'];
+          var quantities_available = ['annual'];
+          var time_min             = -12000;
+          var time_max             = 0;
+          var time_step            = 100;
+          var time_units           = 'yr BP';
+          var regional_means       = true;
+      } else if (dataset == 'damp21ka') {
+          var dataset_name         = 'DAMP-21ka';
+          var dataset_link         = 'https://doi.org/10.5281/zenodo.13874018';
+          var versions_available   = ['1_0_0'];
+          var variables_available  = ['lakestatus'];
+          var quantities_available = ['annual'];
+          var time_min             = -20750;
+          var time_max             = -250;
+          var time_step            = 500;
+          var time_units           = 'yr BP';
+          var regional_means       = true;
+      } else if (dataset == 'lgmr') {
+          var dataset_name         = 'LGMR';
+          var dataset_link         = 'https://www.ncei.noaa.gov/access/paleo-search/study/33112';
+          var versions_available   = ['1_0_0'];
+          var variables_available  = ['tas','d18Op'];
+          var quantities_available = ['annual'];
+          var time_min             = -23900;
+          var time_max             = -100;
+          var time_step            = 200;
+          var time_units           = 'yr BP';
+          var regional_means       = true;
+      } else if (dataset == 'kaufman2020') {
+          var dataset_name         = 'Kaufman et al., 2020';
+          var dataset_link         = 'https://www.ncei.noaa.gov/access/paleo-search/study/29712';
+          var versions_available   = ['1_0_0'];
+          var variables_available  = ['tas'];
+          var quantities_available = ['annual'];
+          var time_min             = -12000;
+          var time_max             = 0;
+          var time_step            = 100;
+          var time_units           = 'yr BP';
+          var regional_means       = false;
+      } else if (dataset == 'presto_temp12k') {
+          var dataset_name         = 'presto-Temperature 12k';
+          var dataset_link         = 'https://github.com/paleopresto/presto-Temp12k-run-presto12k-0_1_0';
+          var versions_available   = ['0_1_0'];
+          var variables_available  = ['tas'];
+          var quantities_available = ['annual'];
+          var time_min             = -12000;
+          var time_max             = 0;
+          var time_step            = 100;
+          var time_units           = 'yr BP';
+          var regional_means       = false;
+      } else if (dataset == 'lmr') {
+          var dataset_name         = 'LMR';
+          var dataset_link         = 'https://www.ncei.noaa.gov/access/paleo-search/study/27850';
+          var versions_available   = ['2_0_0','2_1_0'];
+          var variables_available  = ['tas','precip'];
+          var quantities_available = ['annual'];
+          var time_min             = 0;
+          var time_max             = 2000;
+          var time_step            = 1;
+          var time_units           = 'CE';
+          var regional_means       = true;
+      } else if (dataset == 'presto2k') {
+          // Realizations are versions <version>_r<N>. Show 5 for the newest version; when a
+          // new version is added, trim the older one to its _r1 (and delete its other files).
+          var dataset_name         = 'presto 2k';
+          var dataset_link         = 'https://github.com/paleopresto/presto-LMR-run-presto2k-0_1_0';
+          var versions_available   = ['0_1_0_r1','0_1_0_r2','0_1_0_r3','0_1_0_r4','0_1_0_r5'];
+          var variables_available  = ['tas'];
+          var quantities_available = ['annual'];
+          var time_min             = 0;
+          var time_max             = 2010;
+          var time_step            = 1;
+          var time_units           = 'CE';
+          var regional_means       = true;
+      } else if (dataset == 'phyda') {
+          var dataset_name         = 'PHYDA';
+          var dataset_link         = 'https://www.ncei.noaa.gov/access/paleo-search/study/24230';
+          var versions_available   = ['1_0_0'];
+          var variables_available  = ['tas','pdsi','spei'];
+          var quantities_available = ['annual','jja','djf'];
+          var time_min             = 1;
+          var time_max             = 2000;
+          var time_step            = 1;
+          var time_units           = 'CE';
+          var regional_means       = true;
+      } else if (dataset == 'neukom2019') {
+          var dataset_name         = 'Neukom et al., 2019';
+          var dataset_link         = 'https://www.ncei.noaa.gov/access/paleo-search/study/26850';
+          var versions_available   = ['1_0_0'];
+          var variables_available  = ['tas'];
+          var quantities_available = ['annual'];
+          var time_min             = 1;
+          var time_max             = 2000;
+          var time_step            = 1;
+          var time_units           = 'CE';
+          var regional_means       = true;
+      } else if (dataset == 'era20c') {
+          var dataset_name         = 'ERA-20C';
+          var dataset_link         = 'https://apps.ecmwf.int/datasets/data/era20c-moda/levtype=sfc/type=an/';
+          var versions_available   = ['1_0_0'];
+          var variables_available  = ['tas'];
+          var quantities_available = ['annual','jja','djf'];
+          var time_min             = 1900;
+          var time_max             = 2010;
+          var time_step            = 1;
+          var time_units           = 'CE';
+          var regional_means       = true;
+      } else if (dataset == 'era5') {
+          var dataset_name         = 'ERA5';
+          var dataset_link         = 'https://cds.climate.copernicus.eu/cdsapp#!/dataset/reanalysis-era5-single-levels-monthly-means?tab=overview';
+          var versions_available   = ['1_0_0'];
+          var variables_available  = ['tas','precip','slp'];
+          var quantities_available = ['annual','jja','djf'];
+          var time_min             = 1940;
+          var time_max             = 2023;
+          var time_step            = 1;
+          var time_units           = 'CE';
+          var regional_means       = false;
+      } else if (dataset == 'nada') {
+          var dataset_name         = 'North American Drought Atlas (NADA)';
+          var dataset_link         = 'https://www.ncei.noaa.gov/access/paleo-search/study/19119';
+          var versions_available   = ['1_0_0'];
+          var variables_available  = ['pdsi'];
+          var quantities_available = ['jja'];
+          var time_min             = 0;
+          var time_max             = 2005;
+          var time_step            = 1;
+          var time_units           = 'CE';
+          var regional_means       = false;
+      } else if (dataset == 'owda') {
+          var dataset_name         = 'Old World Drought Atlas (OWDA)';
+          var dataset_link         = 'https://www.ncei.noaa.gov/access/paleo-search/study/19419';
+          var versions_available   = ['1_0_0'];
+          var variables_available  = ['pdsi'];
+          var quantities_available = ['jja'];
+          var time_min             = 0;
+          var time_max             = 2012;
+          var time_step            = 1;
+          var time_units           = 'CE';
+          var regional_means       = false;
+      } else if (dataset == 'mada') {
+          var dataset_name         = 'Monsoon Asia Drought Atlas (MADA)';
+          var dataset_link         = 'https://www.ncei.noaa.gov/access/paleo-search/study/10435';
+          var versions_available   = ['1_0_0'];
+          var variables_available  = ['pdsi'];
+          var quantities_available = ['jja'];
+          var time_min             = 1300;
+          var time_max             = 2005;
+          var time_step            = 1;
+          var time_units           = 'CE';
+          var regional_means       = false;
+      } else if (dataset == 'sada') {
+          var dataset_name         = 'South American Drought Atlas (SADA)';
+          var dataset_link         = 'https://www.ncei.noaa.gov/access/paleo-search/study/30612';
+          var versions_available   = ['1_0_0'];
+          var variables_available  = ['pdsi'];
+          var quantities_available = ['djf'];
+          var time_min             = 1400;
+          var time_max             = 2000;
+          var time_step            = 1;
+          var time_units           = 'CE';
+          var regional_means       = false;
+      } else if (dataset == 'anzda') {
+          var dataset_name         = 'Eastern Australia and New Zealand Drought Atlas (ANZDA)';
+          var dataset_link         = 'https://www.ncei.noaa.gov/access/paleo-search/study/20245';
+          var versions_available   = ['1_0_0'];
+          var variables_available  = ['pdsi'];
+          var quantities_available = ['djf'];
+          var time_min             = 1499;
+          var time_max             = 2011;
+          var time_step            = 1;
+          var time_units           = 'CE';
+          var regional_means       = false;
+      } else if (dataset == 'erda') {
+          var dataset_name         = 'European Russia Drought Atlas (ERDA)';
+          var dataset_link         = 'https://www.ncei.noaa.gov/access/paleo-search/study/28630';
+          var versions_available   = ['1_0_0'];
+          var variables_available  = ['pdsi'];
+          var quantities_available = ['jja'];
+          var time_min             = 1400;
+          var time_max             = 2016;
+          var time_step            = 1;
+          var time_units           = 'CE';
+          var regional_means       = false;
+      } else if (dataset == 'mxda') {
+          var dataset_name         = 'Mexican Drought Atlas (MXDA)';
+          var dataset_link         = 'https://www.ncei.noaa.gov/access/paleo-search/study/20353';
+          var versions_available   = ['1_0_0'];
+          var variables_available  = ['pdsi'];
+          var quantities_available = ['jja'];
+          var time_min             = 1400;
+          var time_max             = 2012;
+          var time_step            = 1;
+          var time_units           = 'CE';
+          var regional_means       = false;
+      } else if (dataset == 'naspa') {
+          var dataset_name         = 'North American Seasonal Precipitation Atlas (NASPA)';
+          var dataset_link         = 'https://www.ncei.noaa.gov/access/paleo-search/study/29372';
+          var versions_available   = ['1_0_0'];
+          var variables_available  = ['spi'];
+          var quantities_available = ['mjj','mjjpf','djfma'];
+          var time_min             = 0;
+          var time_max             = 2016;
+          var time_step            = 1;
+          var time_units           = 'CE';
+          var regional_means       = false;
+      } else if (dataset == 'lmr_seasonal') {
+          var dataset_name         = 'LMR Seasonal';
+          var dataset_link         = 'https://atmos.uw.edu/~zilumeng/LMR_Seasonal/index.html';
+          var versions_available   = ['1_0_0'];
+          var variables_available  = ['tas'];
+          var quantities_available = ['djf','mam','jja','son'];
+          var time_min             = 800;
+          var time_max             = 2000;
+          var time_step            = 1;
+          var time_units           = 'CE';
+          var regional_means       = false;
+      }
+
+      // Set intial quantities
+      var version    = versions_available[0];
+      var variable   = variables_available[0];
+      var quantity   = quantities_available[0];
+      var ts_height  = 330;
+      var map_region = dataset;
+
+      // Label for the version menu: 0_1_0 -> v0.1.0, 0_1_0_r2 -> v0.1.0 (realization 2)
+      function version_label(version) {
+          var m = version.match(/^(.*)_r(\d+)$/);
+          if (m) {return 'v'+m[1].replace(/_/g,'.')+' (realization '+m[2]+')';}
+          return 'v'+version.replace("_",".").replace("_",".");
+      }
+
+      // Add the right options to the sliders
+      var version_select_menu  = document.getElementById("version_select");
+      for (var i = 0; i < versions_available.length; i += 1) {
+          var new_option = document.createElement("option");
+          new_option.text  = version_label(versions_available[i]);
+          new_option.value = versions_available[i];
+          version_select_menu.add(new_option);
+      }
+      var variable_select_menu = document.getElementById("variable_select");
+      for (var i = 0; i < variables_available.length; i += 1) {
+          var new_option = document.createElement("option");
+          new_option.text  = variables_available[i];
+          new_option.value = variables_available[i];
+          variable_select_menu.add(new_option);
+      }
+      var quantity_select_menu = document.getElementById("quantity_select");
+      for (var i = 0; i < quantities_available.length; i += 1) {
+          var new_option = document.createElement("option");
+          new_option.text  = quantities_available[i];
+          new_option.value = quantities_available[i];
+          quantity_select_menu.add(new_option);
+      }
+
+      // When the page loads, set values for the title, text, options, and sliders.
+      document.title = 'PReSto - Visualizer: '+dataset_name;
+      var time = time_max;
+      document.getElementById("header_dataset_name").innerHTML = '<b>'+dataset_name;
+      document.getElementById("modal_dataset_name").innerHTML  = '<b>Data:</b> '+dataset_name;
+      document.getElementById("modal_dataset_link").href       = dataset_link;
+      document.getElementById("modal_dataset_link").innerHTML  = dataset_link;
+      document.getElementById("variable_select").value         = variable;
+      document.getElementById("quantity_select").value         = quantity;
+      document.getElementById("time_select").min               = time_min;
+      document.getElementById("time_select").max               = time_max;
+      document.getElementById("time_select").step              = time_step;
+      document.getElementById("time_select").value             = time;
+      document.getElementById("time_units").innerHTML          = time_units;
+      document.getElementById("time_display").innerHTML        = time;
+
+      // Code for the modal button
+      var modal_button = document.getElementById("info_button")
+      var modal        = document.querySelector(".modal")
+      var close_button = document.querySelector(".close_button")
+      modal_button.onclick = function() {modal.style.display = "block"}
+      close_button.onclick = function() {modal.style.display = "none"}
+      window.onclick = function(exit) {if (exit.target == modal) {modal.style.display = "none"}}
+      //$(window).on('load', function() {modal.style.display = "block"})
+
+      // Code for the dataset modal button
+      var modal_dataset        = document.querySelector(".modal_dataset")
+      var close_button_dataset = document.querySelector(".close_button_dataset")
+      close_button_dataset.onclick = function() {modal_dataset.style.display = "none"}
+      window.onclick = function(exit) {if (exit.target == modal_dataset) {modal_dataset.style.display = "none"}}
+      if (datasets_valid.includes(url_vars.get('dataset')) == false) {dataset_modal.style.display = "block"}  // If the dataset choice was not valid, display a message
+
+      // Set specifications for map
+      if (map_region == 'nada') {
+          var map_center       = [45, -95];
+          var map_zoom_default = 4;
+          var map_image_bounds = [[-5,-171.5],[84,-52]];
+      } else if (map_region == 'owda') {
+          var map_center       = [47, 15];
+          var map_zoom_default = 5;
+          var map_image_bounds = [[26,-13],[72,46]];
+      } else if (map_region == 'mada') {
+          var map_center       = [30.5, 101.75];
+          var map_zoom_default = 4;
+          var map_image_bounds = [[-18.5,59.5],[58,145.5]];
+      } else if (map_region == 'sada') {
+          var map_center       = [-30, -63.5];
+          var map_zoom_default = 5;
+          var map_image_bounds = [[-59,-77.5],[-11.5,-49.5]];
+      } else if (map_region == 'anzda') {
+          var map_center       = [-29, 157.25];
+          var map_zoom_default = 5;
+          var map_image_bounds = [[-47.5,135.5],[-10.5,179]];
+      } else if (map_region == 'erda') {
+          var map_center       = [60, 42];
+          var map_zoom_default = 5;
+          var map_image_bounds = [[36,21.5],[72,62.5]];
+      } else if (map_region == 'mxda') {
+          var map_center       = [24.5, -97.5];
+          var map_zoom_default = 6;
+          var map_image_bounds = [[9.5,-121],[35.5,-74]];
+      } else if (map_region == 'naspa') {
+          var map_center       = [38.5, -95.5];
+          var map_zoom_default = 5;
+          var map_image_bounds = [[7.5,-133.5],[55.5,-57.5]];
+      } else {
+          var map_center       = [0, 0];
+          var map_zoom_default = 3;
+          var map_image_bounds = [[-85,-179.99],[85,179.99]];
+      }
+
+      // Make a leaflet map
+      var map = L.map('map').setView(map_center,map_zoom_default);
+
+      // Set the background tile set
+      var osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          minZoom: 3,
+          maxZoom: 19,
+          attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+      }).addTo(map);
+
+      // Set the initial image overlay
+      var time_5digits = ("0000" + Math.abs(time)).slice(-5)
+      var imageLoc = 'images/' + dataset + '/map_' + dataset + '_v' + version + '_' + variable + '_' + quantity + '_' + time_5digits + '.png';
+      var latLngBounds = L.latLngBounds(map_image_bounds);
+      var imageOverlay = L.imageOverlay(imageLoc, latLngBounds,{
+          opacity: 0.7,
+          interactive: true
+      }).addTo(map);
+
+      // Functions to increase or decrease the time by the time_step
+      function time_decrease() {
+          time = parseInt(time) - parseInt(time_step);
+          if (parseInt(time) < parseInt(time_min)) {time = parseInt(time_min);}
+          update_time_and_map();
+      };
+      function time_increase() {
+          time = parseInt(time) + parseInt(time_step);
+          if (parseInt(time) > parseInt(time_max)) {time = parseInt(time_max);}
+          update_time_and_map();
+      };
+      function update_time_and_map() {
+          document.getElementById("time_select").value      = time;
+          document.getElementById("time_display").innerHTML = time;
+          update_map();
+      };
+
+      // A function to load all of the variables set in the menu and update the map
+      function update_map() {
+        // Get variables
+        version   = document.getElementById("version_select").value;
+        variable  = document.getElementById("variable_select").value;
+        quantity  = document.getElementById("quantity_select").value;
+        time      = document.getElementById("time_select").value;
+        time_5digits = ("0000" + Math.abs(time)).slice(-5)
+        // Update the map
+        imageLoc = 'images/' + dataset + '/map_' + dataset + '_v' + version + '_' + variable + '_' + quantity + '_' + time_5digits + '.png';
+        imageOverlay.setUrl(imageLoc)
+        // Update the colorbar
+        document.getElementById("colorbar").src  = 'images/' + dataset + '/colorbar_' + dataset + '_v' + version + '_' + variable + '_' + quantity + '.png';
+        // Update the information panel
+        document.getElementById("info_panel").src  = 'images/' + dataset + '/info_' + dataset + '_v' + version + '_' + variable + '_' + quantity + '_' + time_5digits + '.png';
+      }
+      update_map();
+
+      // Set up the layer controller
+      var base_maps = {"OpenStreetMap": osm};
+      var overlay_maps = {"Reconstruction": imageOverlay}
+      var layer_control = L.control.layers(base_maps,overlay_maps).addTo(map);  // This version is temporary and will get replaced later.
+
+      // Make a layer which has the IPCC regions
+      var ipcc_region_layer = L.layerGroup();
+      //region_filename = 'https://raw.githubusercontent.com/michaelerb/misc-code/master/ipcc_ar6_region_coords.txt'
+      region_filename = 'images/ipcc_ar6_region_coords.txt'
+      function update_regional_ts() {
+          d3.text(region_filename).then(setup_regional_ts);
+          function setup_regional_ts(ipcc_regions_raw) {
+              var ipcc_regions = ipcc_regions_raw.split('\n');
+              for (var i = 0; i < ipcc_regions.length-1; i += 1) {
+                  var region_name   = ipcc_regions[i].split(':')[0];
+                  var region_bounds = JSON.parse(ipcc_regions[i].split(':')[1]);
+                  var filename_region = 'images/'+dataset+'/ts_'+dataset+'_v'+version+'_'+variable+'_'+quantity+'_region_'+region_name
+                  var polygon = L.polygon(region_bounds,{
+                      color:'green',
+                      opacity:0.1,
+                      fillOpacity:0.0
+                  //}).bindPopup('<center><iframe width="1210px" height="'+ts_height+'px" scrolling="no" frameborder="0" src="'+filename_region+'.html"></iframe></center>',{maxWidth:1300});
+                  }).bindPopup('<center><iframe width="1210px" height="'+ts_height+'px" scrolling="no" frameborder="0" src="plot_ts_from_csv.html?filename='+filename_region+'"></iframe></center>',{maxWidth:1300});
+                  ipcc_region_layer.addLayer(polygon);
+              }
+            // Remove the existing layer controller and make a new one with the right proxies
+            map.removeControl(layer_control);
+            layer_control = L.control.layers(base_maps,overlay_maps).addTo(map);
+            if (regional_means) {
+                layer_control.addOverlay(ipcc_region_layer,"Reconstruction, regional means");
+                if (dataset == 'holocenehydro') {ipcc_region_layer.addTo(map);}
+            }
+          }
+      }
+      update_regional_ts();
+
+      //Update multiple things
+      function update_map_and_regional_ts() {
+          update_map();
+          update_regional_ts();
+      }
+
+      // When the map is clicked, display a time series at the nearest location
+      var popup = L.popup({maxWidth:1300});
+      function onMapClick(e) {
+          // Get the lat and lon of the clicked location
+          var lat_clicked = e.latlng.lat;
+          var lon_clicked = e.latlng.lng;
+          // Open latlon file
+          //var latlon_file = 'https://raw.githubusercontent.com/michaelerb/misc-code/master/latlons_nada_v1_0_0_pdsi_jja.csv';
+          //var latlon_file = 'https://raw.githubusercontent.com/michaelerb/misc-code/master/latlonfiles_owda_v1_0_0_pdsi_jja.csv';
+          var latlon_file = 'images/'+dataset+'/'+'latlonfiles_'+dataset+'_v'+version+'_'+variable+'_'+quantity+'.csv';
+          d3.csv(latlon_file).then(open_ts);
+          // A function to get the closest latlon to the clicked location
+          function open_ts(latlon_csv) {
+              // Get data from the CSV file
+              var lats_all  = latlon_csv.map(function(data) {return parseFloat(data['lat'])});
+              var lons_all  = latlon_csv.map(function(data) {return parseFloat(data['lon'])});
+              var files_all = latlon_csv.map(function(data) {return data['filename']});
+              // Find the closest lat and lon in the dataset
+              var lat_diff;
+              var lon_diff;
+              var latlon_diff = [];
+              for(var i = 0; i < lats_all.length; i++) {
+                  lat_diff = Math.abs(lats_all[i] - lat_clicked);
+                  lon_diff = Math.abs(lons_all[i] - lon_clicked);
+                  latlon_diff.push(lat_diff + lon_diff)
+              };
+              var latlon_min = Math.min(...latlon_diff);
+              var index_min = latlon_diff.findIndex(value => value === latlon_min);
+              var filename_selected = 'images/'+dataset+'/'+files_all[index_min];
+              console.log(lon_clicked+', '+lons_all[index_min]+', '+filename_selected);
+              // Display the time series
+              //var time_series = '<center><iframe width="1210px" height="'+ts_height+'px" scrolling="no" frameborder="0" src="images/'+dataset+'/'+filename_selected+'.html"></iframe></center>';
+              var time_series = '<center><iframe width="1210px" height="'+ts_height+'px" scrolling="no" frameborder="0" src="plot_ts_from_csv.html?filename='+filename_selected+'"></iframe></center>';
+              var latlon_closest = L.latLng(lats_all[index_min],lons_all[index_min]);
+              popup
+                  .setLatLng(latlon_closest)
+                  .setContent(time_series)
+                  .openOn(map);
+          };
+      }
+      map.on('click', onMapClick);
+
+    </script>
+
+
+        <!-- Code from template starts here -->
+        <footer id="footer">
+        <!-- COPYRIGHTS                -->
+        <div class="bg-dark py-1">
+          <div class="container">
+            <div class="row align-items-cenrer gy-3 text-center">
+              <div class="col-md-6 text-md-start">
+                <p class="mb-0 text-sm text-gray-500">&copy; 2025. The Presto Team</p>
+              </div>
+              <div class="col-md-6 text text-md-end">
+                <p class="mb-0 text-sm text-gray-500">Template designed by  <a href="https://bootstrapious.com" target="_blank">Bootstrapious</a></p>
+                <!-- Please do not remove the backlink to us unless you purchase the Attribution-free License at https://bootstrapious.com/attribution-free-license. Thank you.-->
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <!-- Code from template ends here -->
+
+
+  </body>
+</html>

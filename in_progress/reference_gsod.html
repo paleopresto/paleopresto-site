@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>ErbWeather - Global Weather</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <style>
+            body {
+                font-family: Arial, Helvetica, sans-serif;
+            }
+        </style>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/5.7.0/d3.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/js/bootstrap.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-zoom/2.1.0/chartjs-plugin-zoom.min.js"></script>
+
+        <!-- Start code from template -->
+        <link rel="icon" type="image/x-icon" href="images/favicon.ico" />
+        <!-- Google fonts-->
+        <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css" />
+        <link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css" />
+        <!-- Core theme CSS (includes Bootstrap)-->
+        <link href="css/styles.css" rel="stylesheet" />
+        <!-- End code from template -->
+        
+    </head>
+    <body>
+        <script>0</script>
+        <center>
+
+        <!-- Start code from template -->
+        <!-- Navigation-->
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav2">
+            <div class="container">
+                <a class="navbar-brand" href="https://erbweather.com">ErbWeather</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                    Menu
+                    <i class="fas fa-bars ms-1"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarResponsive">
+                    <ul class="navbar-nav text-uppercase ms-auto py-4 py-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="https://erbweather.com">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="map_gsod.html">Global Weather</a></li>
+                        <!-- <li class="nav-item"><a class="nav-link" href="map_usnormals.html">U.S. Climate</a></li> -->
+                        <li class="nav-item"><a class="nav-link" href="getting_started.html">Getting Started</a></li>
+                        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <!-- End code from template -->
+
+        <!-- Data explorer bar -->
+        <div class="btn-group" role="group" aria-label="Variable bar" style="padding-top:80px; padding-bottom:10px">
+            <a id="select_locations" role="button" class="btn btn-primary" href="map_gsod.html?year=2024">Locations</a>
+            <button id="select_year_label" type="button" class="btn btn-secondary" disabled="disabled">Year (2024):</a>
+            <button id="select_year_minus_one" type="button" class="btn btn-secondary" onClick="year_minus_one()"><</a>
+            <button id="select_year_plus_one"  type="button" class="btn btn-secondary" onClick="year_plus_one()">></a>
+            <button id="select_info" type="button" class="btn btn-info" data-toggle="modal" data-target="#AboutThisData">About this data</a>
+        </div>
+
+        <!-- Station name and metadata -->
+        <h1 id="station_name"></h1>
+        <p id="station_metadata"></p>
+
+        <!-- Figures and download button -->
+        <div class="table-responsive"><canvas id="canvas_tempprecip" width="1000" height="400" class="table"></canvas></div>
+        <div class="table-responsive"><canvas id="canvas_windspeed"  width="1000" height="200" class="table"></canvas></div>
+        <div class="table-responsive"><canvas id="canvas_slp"        width="1000" height="200" class="table"></canvas></div>
+        <a id="download_button" role="button" class="btn btn-primary" href="" download="">Download full dataset</a>
+
+        <!-- Modal -->
+        <div id="AboutThisData" class="modal fade" role="dialog">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" style="text-align:center;">About this data</h4>
+                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <p>This page displays 1929-2024 daily weather data from the <b>Global Summary of the Day (GSOD)</b> dataset, available at <a href="https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc:C00516" target="_blank" rel="noopener noreferrer">NOAA/NCEI</a>. If data can't be found for a given year, no data will be shown. Some days may be missing data. Not all locations are shown on the map.</p>
+                        <h5>Tips for viewing data</h5>
+                        <ul style="text-align:left;">
+                            <li><b>Change data:</b> Use the navigation buttons at the top to change location or year.</li>
+                            <li><b>See details:</b> Mouse over data to see details.</li>
+                            <li><b>Pan:</b> Grab the graph with your mouse to pan up and down.</li>
+                            <li><b>Zoom:</b> Pinch to zoom.</li>
+                            <li><b>Reset:</b> Refresh the page to reset the figures.</li>
+                            <li><b>See full data:</b> Click the "Download full dataset" button at the bottom of the page to download the full data file, which contains more variables and information. For more information, see the <a href="data/gsod/readme.txt" download="readme_gsod.txt">readme</a>.</li>
+                        </ul>
+                        <h5>Variables</h5>
+                        <ul style="text-align:left;">
+                            <li><b>Temperature (ºF):</b> Daily low, high, and average temperature.</li>
+                            <li><b>Precipitation (inches):</b> Total precipitation (rainfall plus melted snow).</li>
+                            <li><b>Dew point (ºF):</b> Average dew point (hidden by default).</li>
+                            <li><b>Wind speed (knots):</b> Average wind speed.</li>
+                            <li><b>Sea level pressure (mb):</b> Average sea level pressure.</li>
+                        </ul>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </center>
+
+        <script>
+
+            // Things to do
+            // - Figure out how to show a blank chart and/or message when the file isn't there.
+
+            // Get variables from the URL
+            let url_vars = new URLSearchParams(document.location.search);
+            var station_id = url_vars.get("station");
+            var year       = url_vars.get("year");
+            if (station_id == null) {station_id = '72505394728'}  // Default location: Central Park, NY
+            if (year       == null) {year       = '2023'}
+            document.getElementById("select_year_label").textContent="Year ("+year+"):";
+            document.getElementById("select_locations").href="map_gsod.html?year="+year;
+
+            // Select the data to use
+            var year_min = 1929;
+            var year_max = 2024;
+
+            // Change the year
+            function year_minus_one() {
+                if (year > year_min) {
+                    year = parseInt(year) - 1;
+                    window.location.href = 'gsod.html?station='+station_id+'&year='+year;
+                    //window.location.replace = 'gsod.html?station='+station_id+'&year='+year;
+                };
+            };
+            function year_plus_one() {
+                if (year < year_max) {
+                    year = parseInt(year) + 1;
+                    window.location.href = 'gsod.html?station='+station_id+'&year='+year;
+                    //window.location.replace = 'gsod.html?station='+station_id+'&year='+year;
+                };
+            };
+
+            // Load the CSV data and pass it to the plotting function.
+            var data_url = 'https://raw.githubusercontent.com/michaelerb/misc-code/refs/heads/master/01317099999.csv';
+            //var data_url = 'data/gsod/'+year+'/'+station_id+'.csv';
+            document.getElementById("download_button").href=data_url;
+            document.getElementById("download_button").download=data_url;
+            document.getElementById("download_button").textContent="Download full dataset";
+
+            // Intial function to plot data
+            var data_found = false;
+            d3.csv(data_url).then(plot_data);
+
+            // If the file didn't exist, load a blank file so that plots still load.
+            //if 
+
+            // Parse the data, then make plots
+            function plot_data(data_gsod) {
+
+                // Parse the loaded data
+                var data_station = data_gsod.map(function(data) {return data.STATION});
+                var data_lat  = data_gsod.map(function(data) {return data.LATITUDE});
+                var data_lon  = data_gsod.map(function(data) {return data.LONGITUDE});
+                var data_name = data_gsod.map(function(data) {return data.NAME});
+                var data_date = data_gsod.map(function(data) {return data.DATE});
+                var data_temp_raw      = data_gsod.map(function(data) {return data.TEMP});
+                var data_min_raw       = data_gsod.map(function(data) {return data.MIN});
+                var data_max_raw       = data_gsod.map(function(data) {return data.MAX});
+                var data_dewpoint_raw  = data_gsod.map(function(data) {return data.DEWP});
+                var data_precip_raw    = data_gsod.map(function(data) {return data.PRCP});
+                var data_windspeed_raw = data_gsod.map(function(data) {return data.WDSP});
+                var data_slp_raw       = data_gsod.map(function(data) {return data.SLP});
+
+                // Replace missing values with NaN (See readme file for specifics)
+                var data_temp      = data_temp_raw.map(item      => item == 9999.9 ? NaN : item);
+                var data_min       = data_min_raw.map(item       => item == 9999.9 ? NaN : item);
+                var data_max       = data_max_raw.map(item       => item == 9999.9 ? NaN : item);
+                var data_dewpoint  = data_dewpoint_raw.map(item  => item == 9999.9 ? NaN : item);
+                var data_precip    = data_precip_raw.map(item    => item == 99.99  ? NaN : item);
+                var data_windspeed = data_windspeed_raw.map(item => item == 999.9  ? NaN : item);
+                var data_slp       = data_slp_raw.map(item       => item == 9999.9 ? NaN : item);
+
+                // Set text on the screen
+                data_found = true;
+                var text_station_name = data_name[0];
+                var text_station_metadata = 'Station number: '+data_station[0]+'  |  '+data_lat[0]+'ºN, '+data_lon[0]+'ºE  |  All data comes from NOAA/NCEI';
+                document.getElementById("station_name").textContent=text_station_name;
+                document.getElementById("station_metadata").textContent=text_station_metadata;
+                
+                // Make a plot - temperature & precipitation
+                const ctx_tempprecip = document.getElementById('canvas_tempprecip');
+                var chart_tempprecip = new Chart(ctx_tempprecip, {
+                    type: 'line',
+                    data: {
+                        labels: data_date,
+                        datasets: [{
+                          label: 'Average temp',
+                          data: data_temp,
+                          borderWidth: 3,
+                          pointRadius: 1,
+                          borderColor: 'rgb(120 120 120)',
+                          backgroundColor: 'rgb(120 120 120)',
+                          yAxisID: 'y_axis_temp',
+                          order: 1
+                        },{
+                          label: 'Dewpoint',
+                          data: data_dewpoint,
+                          borderWidth: 1,
+                          pointRadius: 1,
+                          borderColor: 'rgb(255 120 255)',
+                          backgroundColor: 'rgb(255 120 255)',
+                          yAxisID: 'y_axis_temp',
+                          order: 2,
+                          hidden: true
+                        },{
+                          label: 'Precipitation',
+                          data: data_precip,
+                          borderWidth: 1,
+                          pointRadius: false,
+                          fill: true,
+                          borderColor: 'rgba(120, 120, 255, 0.5)',
+                          backgroundColor: 'rgba(120, 120, 255, 0.5)',
+                          yAxisID: 'y_axis_precip',
+                          order: 3
+                        },{
+                          label: 'Min temp',
+                          data: data_min,
+                          borderWidth: 1,
+                          pointRadius: 1,
+                          borderColor: 'rgb(120 120 255)',
+                          backgroundColor: 'rgba(230, 230, 230, 0.5)',
+                          yAxisID: 'y_axis_temp',
+                          order: 3
+                        },{
+                          label: 'Max temp',
+                          data: data_max,
+                          borderWidth: 1,
+                          pointRadius: 1,
+                          fill: '-1',
+                          borderColor: 'rgb(255 120 120)',
+                          backgroundColor: 'rgba(230, 230, 230, 0.5)',
+                          yAxisID: 'y_axis_temp',
+                          order: 3
+                        }]
+                    },
+                    options: {
+                        maintainAspectRatio: false,
+                        interaction: {
+                            intersect: false,
+                            mode: 'index'
+                        },
+                        plugins: {
+                            title: {
+                                text: 'Temperature and precipitation',
+                                display: true
+                            },
+                            tooltip: {
+                                position: 'average'
+                            },
+                            legend: {
+                                position: 'bottom'
+                            },
+                            zoom: {
+                                zoom: {
+                                    pinch: {
+                                        enabled: true
+                                    }
+                                },
+                                pan: {
+                                    enabled: true,
+                                    mode: 'y'
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                title: {
+                                    display: false,
+                                    text: 'Date'
+                                },
+                                type: 'time',
+                                min: year+'-01-01',
+                                max: (parseInt(year)+1)+'-01-01',
+                                time: {
+                                    unit: 'month',
+                                    tooltipFormat: 'MMM dd, yyyy'
+                                }
+                            },
+                            y_axis_temp: {
+                                title: {
+                                    text: 'Temperature (ºF)',
+                                    display: true
+                                },
+                                min: -20,
+                                max: 120,
+                                position: 'left'
+                            },
+                            y_axis_precip: {
+                                title: {
+                                    text: 'Precipitation (inches)',
+                                    display: true
+                                },
+                                min: 0,
+                                max: 7,
+                                position: 'right',
+                                grid: {
+                                    display: false
+                                }
+                            }
+                        },
+                        animation: {
+                            duration: 0
+                        }
+                    }
+                });
+
+                // Make a plot - precipitation
+                const ctx_precipitation = document.getElementById('canvas_precipitation');
+                var chart_precipitation = new Chart(ctx_precipitation, {
+                    type: 'line',
+                    data: {
+                        labels: data_date,
+                        datasets: [{
+                          label: 'Precipitation',
+                          data: data_precip,
+                          borderWidth: 1,
+                          pointRadius: false,
+                          fill: true,
+                          borderColor: 'rgb(120 120 255)',
+                          backgroundColor: 'rgb(120 120 255)'
+                        }]
+                    },
+                    options: {
+                        maintainAspectRatio: false,
+                        interaction: {
+                            intersect: false,
+                            mode: 'index'
+                        },
+                        plugins: {
+                            title: {
+                                text: 'Precipitation ',
+                                display: true
+                            },
+                            tooltip: {
+                                position: 'average'
+                            },
+                            legend: {
+                                display: false,
+                                position: 'bottom'
+                            },
+                            zoom: {
+                                zoom: {
+                                    pinch: {
+                                        enabled: true
+                                    }
+                                },
+                                pan: {
+                                    enabled: true,
+                                    mode: 'y'
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                title: {
+                                    display: false,
+                                    text: 'Date'
+                                },
+                                type: 'time',
+                                min: year+'-01-01',
+                                max: (parseInt(year)+1)+'-01-01',
+                                time: {
+                                    unit: 'month',
+                                    tooltipFormat: 'MMM dd, yyyy'
+                                }
+                            },
+                            y: {
+                                title: {
+                                    text: 'Precipitation (0.01")',
+                                    display: true
+                                },
+                                beginAtZero: true
+                            }
+                        },
+                        animation: {
+                            duration: 0
+                        }
+                    }
+                });
+
+                // Make a plot - wind speed
+                const ctx_windspeed = document.getElementById('canvas_windspeed');
+                var chart_windspeed = new Chart(ctx_windspeed, {
+                    type: 'line',
+                    data: {
+                        labels: data_date,
+                        datasets: [{
+                          label: 'Average wind speed',
+                          data: data_windspeed,
+                          borderWidth: 2,
+                          pointRadius: false,
+                          borderColor: 'rgb(120 120 255)',
+                          backgroundColor: 'rgb(120 120 255)'
+                        }]
+                    },
+                    options: {
+                        maintainAspectRatio: false,
+                        interaction: {
+                            intersect: false,
+                            mode: 'index'
+                        },
+                        plugins: {
+                            title: {
+                                text: 'Average wind speed',
+                                display: true
+                            },
+                            tooltip: {
+                                position: 'average'
+                            },
+                            legend: {
+                                display: false,
+                                position: 'bottom'
+                            },
+                            zoom: {
+                                zoom: {
+                                    pinch: {
+                                        enabled: true
+                                    }
+                                },
+                                pan: {
+                                    enabled: true,
+                                    mode: 'y'
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                title: {
+                                    display: false,
+                                    text: 'Date'
+                                },
+                                type: 'time',
+                                min: year+'-01-01',
+                                max: (parseInt(year)+1)+'-01-01',
+                                time: {
+                                    unit: 'month',
+                                    tooltipFormat: 'MMM dd, yyyy'
+                                }
+                            },
+                            y: {
+                                title: {
+                                    text: 'Wind speed (knots)',
+                                    display: true
+                                }
+                            }
+                        },
+                        animation: {
+                            duration: 0
+                        }
+                    }
+                });
+
+                // Make a plot - sea level pressure
+                const ctx_slp = document.getElementById('canvas_slp');
+                var chart_slp = new Chart(ctx_slp, {
+                    type: 'line',
+                    data: {
+                        labels: data_date,
+                        datasets: [{
+                          label: 'Sea level pressure',
+                          data: data_slp,
+                          borderWidth: 2,
+                          pointRadius: false,
+                          borderColor: 'rgb(120 120 255)',
+                          backgroundColor: 'rgb(120 120 255)'
+                        }]
+                    },
+                    options: {
+                        maintainAspectRatio: false,
+                        interaction: {
+                            intersect: false,
+                            mode: 'index'
+                        },
+                        plugins: {
+                            title: {
+                                text: 'Sea level pressure',
+                                display: true
+                            },
+                            tooltip: {
+                                position: 'average'
+                            },
+                            legend: {
+                                display: false,
+                                position: 'bottom'
+                            },
+                            zoom: {
+                                zoom: {
+                                    drag: {
+                                        enabled: true
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                title: {
+                                    display: false,
+                                    text: 'Date'
+                                },
+                                type: 'time',
+                                min: year+'-01-01',
+                                max: (parseInt(year)+1)+'-01-01',
+                                time: {
+                                    unit: 'month',
+                                    tooltipFormat: 'MMM dd, yyyy'
+                                }
+                            },
+                            y: {
+                                title: {
+                                    text: 'SLP (mb)',
+                                    display: true
+                                }
+                            }
+                        },
+                        animation: {
+                            duration: 0
+                        }
+                    }
+                });
+
+                // If the file didn't exist, load a blank file so that plots still load.
+                console.log(data_found);
+                if (data_found == false) {
+                    console.log('Showing blank data');
+                    data_url = 'data/gsod_data_not_found.csv';
+                    d3.csv(data_url).then(plot_data);
+                };
+
+            };
+        </script>
+
+        <!-- Start code from template -->
+        <!-- Footer-->
+        <br>
+        <footer class="footer py-4 bg-dark">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-12 text-lg-end text-light">Copyright &copy; ErbWeather 2024</div>
+                </div>
+            </div>
+        </footer>
+        <!-- Bootstrap core JS-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- Core theme JS-->
+        <script src="js/scripts.js"></script>
+        <!-- End code from template -->
+
+    </body>
+</html>
