@@ -14,7 +14,7 @@
 
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>PReSto - About</title>
+    <title>Presto - About</title>
     <meta name="description" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="all,follow">
@@ -104,30 +104,25 @@
       <section class="py-5">
         <div class="container py-4">
           <header class="mb-5">
-            <h2 class="text-uppercase lined mb-4">About PReSto</h2>
+            <h2 class="text-uppercase lined mb-4">About Presto</h2>
             <h3 class="text-uppercase mb-4"><u>P</u>aleoclimate <u>Re</u>construction <u>Sto</u>rehouse</h3>
-            <p class="lead">Paleoclimate reconstructions are among the most widely used scientific products from the paleoclimate community. They constitute statistical inference based on thousands of field and laboratory measurements: a single chart like the "Hockey Stick" temperature reconstruction of the past 1,000 years synthesizes what is known about past climate variations in a form that is easily digestible within and beyond the geosciences: in climate science of course, but also the paleogeosciences at large, and even in the social and life sciences. However, such reconstructions are infrequently updated and commonly lag many years behind the latest data and methods. Until recently, the lack of a central clearinghouse also made them difficult to find. Finally, paleoclimate reconstructions involve potentially many subjective choices that have not been exhaustively explored, and are opaque to most users. Enter the Paleoclimate Reconstruction "Storehouse" (PReSto), an NSF-funded project. This website is part of that project, focusing on:</p>
+            <p class="lead">Paleoclimate reconstructions are among the most widely used scientific products from the paleoclimate community. They constitute statistical inference based on thousands of field and laboratory measurements: a single chart like the "Hockey Stick" temperature reconstruction of the past 1,000 years synthesizes what is known about past climate variations in a form that is easily digestible within and beyond the geosciences: in climate science of course, but also the paleogeosciences at large, and even in the social and life sciences. However, such reconstructions are infrequently updated and commonly lag many years behind the latest data and methods. Until recently, the lack of a central clearinghouse also made them difficult to find. Finally, paleoclimate reconstructions involve potentially many subjective choices that have not been exhaustively explored, and are opaque to most users. Enter the Paleoclimate Reconstruction "Storehouse" (Presto), an NSF-funded project. This website is part of that project, focusing on:</p>
             <ol class="lead">
               <li>Providing broad access to paleoclimate reconstructions via a responsive web front end.</li>
               <li>Allow users to easily visualize, download and compare published reconstructions.</li>
               <li>Generally lower friction to develop or use paleoclimate reconstructions.</li>
             </ol>
-            <p class="lead">Note: This website is in development. Visualizations are preliminary and should not be used in any publications.</p>
+            <p class="lead">The reconstructions produced by Presto are released under a <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons Attribution 4.0 (CC BY 4.0)</a> license, and the code in each reconstruction repository under the open-source license of its template (MIT or GPL-3.0). If you use a Presto reconstruction, please also cite the original datasets it is built from, which are listed with each compilation on LiPDverse.</p>
 
-            <center><img id="PReSto_concept" style="padding:10px" src="img/PReSto_concept.png" alt="figure of PReSto concept" width="100%"></center>
+            <center><img id="PReSto_concept" style="padding:10px" src="img/PReSto_concept.png" alt="figure of Presto concept" width="100%"></center>
 
             <h3 class="text-uppercase mb-4">Key Components</h3>
             <h4 class="text-uppercase mb-4">Data</h4>
-            <p class="lead">We have developed <a href="https://lipdverse.org/" target="_blank" rel="noopener noreferrer">lipdverse.org</a> as a simple source of version controlled paleoclimate datasets that will supply data to PReSto reconstruction algorithms. Please explore <a href="https://lipdverse.org/" target="_blank" rel="noopener noreferrer">lipdverse.org</a> for a user-friendly portal to find, visualize, and download proxy data sets. lipdverse is open access and broadly useful beyond the PReSto project, contributing to data and methodological transparency and open science.</p>
+            <p class="lead">We have developed <a href="https://lipdverse.org/" target="_blank" rel="noopener noreferrer">lipdverse.org</a> as a simple source of version controlled paleoclimate datasets that will supply data to Presto reconstruction algorithms. Please explore <a href="https://lipdverse.org/" target="_blank" rel="noopener noreferrer">lipdverse.org</a> for a user-friendly portal to find, visualize, and download proxy data sets. lipdverse is open access and broadly useful beyond the Presto project, contributing to data and methodological transparency and open science.</p>
             <h4 class="text-uppercase mb-4">Recommender system</h4>
             <p class="lead">We developed a <a href="https://paleorec.readthedocs.io/en/latest/index.html" target="_blank" rel="noopener noreferrer">recommender system</a> to help standardize paleoclimate datasets. This system is now implemented on the <a href="https://lipd.net/playground" target="_blank" rel="noopener noreferrer">LiPD playground</a>, where it helps standardize the paleoData part of a LiPD file. A similar system for the ChronData part is under development. To learn more about the recommender system, please see <a href="https://www.cambridge.org/core/journals/environmental-data-science/article/paleorec-a-sequential-recommender-system-for-the-annotation-of-paleoclimate-datasets/30B71DFD01C99A3773B4CEAAB2497B2D" target="_blank" rel="noopener noreferrer">Manety et al., 2022: "PaleoRec: A sequential recommender system for the annotation of paleoclimate datasets"</a>.</p>
             <h4 class="text-uppercase mb-4">Analytical pipelines</h4>
-            <p class="lead">We are building analytical pipelines that automatically update reconstructions for a handful of test cases. Starting with:</p>
-            <ol class="lead">
-              <li>Data assimilation for the Common Era</li>
-              <li>Reconstructions of Holocene Temperature variability</li>
-            </ol>
-            <p class="lead">Details, codebases and results for these pipelines will be updated as they come online.</p>
+            <p class="lead">Presto reruns published reconstruction methods on versioned compilations of LiPDverse records: Presto2k for the Common Era and Presto12k for the Holocene. Four reconstructions are published on this site: Presto2k-DA and Presto2k-BayGMST for the <a href="common_era.html">Common Era</a>, and Presto12k-DA and Presto12k-MultiMethod for the <a href="holocene.html">Holocene</a>. Each is run from a public GitHub repository that reproduces it, and the <a href="custom.html">Custom Reconstruction Engine</a> runs the same methods on a user's own selection of records and parameters.</p>
             <p class="lead">We have also developed a number of python and R packages to assist with data processing and analysis:</p>
             <ul class="lead">
               <li><a href="https://nickmckay.github.io/lipdR/" target="_blank" rel="noopener noreferrer">lipdR</a></li>
@@ -140,11 +135,11 @@
             <h4 class="text-uppercase mb-4">Front End</h4>
             <p class="lead">This website is a front end that provides ready access to reconstructions and data visualization.</p>
             <h4 class="text-uppercase mb-4">Education and outreach</h4>
-            <p class="lead">Later in the project, workshops will train data stewards to properly digitize and describe paleoclimate datasets for applications such as PReSto and trainings for early-career researchers to use this cyberinfrastructure to further their scientific objectives. Furthermore, we're working to develop resources for K-12 and tribal college teachers in Northern Arizona, and design and offer one-day educational workshops for teachers throughout the region. The workshop will be centered around familiarizing teachers with PReSto, including how to use the platform to explore case-studies that place key historical junctures in the context of environmental change.</p>
+            <p class="lead">On 2&ndash;4 June 2026 we hosted a workshop that trained 13 researchers to design and run their own reconstructions with the Custom Reconstruction Engine. We have also developed <a href="education.html">K-12 lessons</a> that use Presto to explore climate history with middle school students, and we're working to develop resources for K-12 and tribal college teachers in Northern Arizona, and design and offer one-day educational workshops for teachers throughout the region. The workshop will be centered around familiarizing teachers with Presto, including how to use the platform to explore case-studies that place key historical junctures in the context of environmental change.</p>
             <h4 class="text-uppercase mb-4">More about this site</h4>
             <p class="lead">This site is being developed to share paleoclimate reconstructions. Code to process data and generate figures can be found at our <a href="https://github.com/michaelerb/paleopresto" target="_blank" rel="noopener noreferrer">Github Repository</a>.</p>
             <h4 class="text-uppercase mb-4">Our Charter</h4>
-            <p class="lead">Development of the PReSto project is overseen by the Executive Committee according to our charter, <a href="img/PReSto Charter.pdf" download>found here</a>.</p>
+            <p class="lead">Development of the Presto project is overseen by the Executive Committee according to our charter, <a href="img/PReSto Charter.pdf" download>found here</a>.</p>
             <div class="row">
               <div class="col-md-10">
               <h3 class="text-uppercase mb-4">Contact</h3>
@@ -154,7 +149,7 @@
             <div class="row">
               <div class="col-md-10">
               <h3 class="text-uppercase mb-4">Funding</h3>
-              <p class="lead">This material is based upon work supported by the National Science Foundation under <a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=1948746" target="_blank" rel="noopener noreferrer">Grant No. EAR-1948746</a>. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the authors and do not necessarily reflect the views of the National Science Foundation.</p>
+              <p class="lead">This material is based upon work supported by the National Science Foundation under Grant Nos. <a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=1948746" target="_blank" rel="noopener noreferrer">EAR-1948746</a> and <a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=1948822" target="_blank" rel="noopener noreferrer">EAR-1948822</a>. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the authors and do not necessarily reflect the views of the National Science Foundation.</p>
               <p class="lead">This project also expands upon the foundations built by earlier NSF grants: <a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=1347221" target="_blank" rel="noopener noreferrer">Grant No. EAR-1347221</a> and <a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=1541029" target="_blank" rel="noopener noreferrer">Grant No. ICER-1541029</a></p>
               </div>
               <div class="col-md-2">
@@ -171,7 +166,7 @@
             <!-- Team member  -->
             <div class="col-lg-3 col-md-6 text-center"><a href="https://directory.nau.edu/person/npm4" target="_blank" rel="noopener noreferrer"><img class="avatar avatar-xxl p-2 mb-4" src="img/team_NickMcKay.jpg" alt="Nick McKay"></a>
               <h3 class="h4 mb-1 text-uppercase"><a class="text-reset" href="https://directory.nau.edu/person/npm4" target="_blank" rel="noopener noreferrer">Nick McKay</a></h3>
-              <p class="small small text-gray-600">Associate Professor at NAU</p>
+              <p class="small small text-gray-600">Professor at NAU</p>
             </div>
             <!-- Team member  -->
             <div class="col-lg-3 col-md-6 text-center"><a href="https://dornsife.usc.edu/cf/faculty-and-staff/faculty.cfm?pid=1023062" target="_blank" rel="noopener noreferrer"><img class="avatar avatar-xxl p-2 mb-4" src="img/team_JulienEmileGeay.jpg" alt="Julien Emile-Geay"></a>
@@ -187,6 +182,26 @@
             <div class="col-lg-3 col-md-6 text-center"><a href="https://earth.usc.edu/~khider/" target="_blank" rel="noopener noreferrer"><img class="avatar avatar-xxl p-2 mb-4" src="img/team_DeborahKhider.jpg" alt="Deborah Khider"></a>
               <h3 class="h4 mb-1 text-uppercase"><a class="text-reset" href="https://earth.usc.edu/~khider/" target="_blank" rel="noopener noreferrer">Deborah Khider</a></h3>
               <p class="small small text-gray-600">Research Lead at USC</p>
+            </div>
+            <!-- Team member  -->
+            <div class="col-lg-3 col-md-6 text-center"><img class="avatar avatar-xxl p-2 mb-4" src="img/team_TanayaGondhalekar.jpg" alt="Tanaya Gondhalekar">
+              <h3 class="h4 mb-1 text-uppercase">Tanaya Gondhalekar</h3>
+              <p class="small small text-gray-600">Department of Earth Sciences, USC</p>
+            </div>
+            <!-- Team member  -->
+            <div class="col-lg-3 col-md-6 text-center"><img class="avatar avatar-xxl p-2 mb-4" src="img/team_FengZhu.jpg" alt="Feng Zhu">
+              <h3 class="h4 mb-1 text-uppercase">Feng Zhu</h3>
+              <p class="small small text-gray-600">NSF National Center for Atmospheric Research</p>
+            </div>
+            <!-- Team member  -->
+            <div class="col-lg-3 col-md-6 text-center"><img class="avatar avatar-xxl p-2 mb-4" src="img/team_TylerBagwell.jpg" alt="Tyler Bagwell">
+              <h3 class="h4 mb-1 text-uppercase">Tyler Bagwell</h3>
+              <p class="small small text-gray-600">Department of Statistics, Rice University</p>
+            </div>
+            <!-- Team member  -->
+            <div class="col-lg-3 col-md-6 text-center"><img class="avatar avatar-xxl p-2 mb-4" src="img/team_FrederiViens.jpg" alt="Frederi Viens">
+              <h3 class="h4 mb-1 text-uppercase">Frederi Viens</h3>
+              <p class="small small text-gray-600">Department of Statistics, Rice University</p>
             </div>
             <!-- Team member  -->
             <div class="col-lg-3 col-md-6 text-center"><a href="https://directory.nau.edu/person/ccr97" target="_blank" rel="noopener noreferrer"><img class="avatar avatar-xxl p-2 mb-4" src="img/team_CodyRoutson.jpg" alt="Cody Routson"></a>
@@ -224,7 +239,7 @@
           <div class="container">
             <div class="row align-items-cenrer gy-3 text-center">
               <div class="col-md-6 text-md-start">
-                <p class="mb-0 text-sm text-gray-500">&copy; 2025. The Presto Team</p>
+                <p class="mb-0 text-sm text-gray-500">&copy; 2026. The Presto Team</p>
               </div>
               <div class="col-md-6 text text-md-end">
                 <p class="mb-0 text-sm text-gray-500">Template designed by  <a href="https://bootstrapious.com" target="_blank">Bootstrapious</a></p>
