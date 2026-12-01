@@ -286,7 +286,7 @@
       // Set the initial datasets
       var dataset1 = 'lmr';
       var dataset2 = 'phyda';
-      var datasets_available = ['lmr','lmr_seasonal','phyda','neukom2019','nada','owda','mada','sada','anzda','erda','mxda','naspa'];
+      var datasets_available = ['lmr','presto2k','lmr_seasonal','phyda','neukom2019','nada','owda','mada','sada','anzda','erda','mxda','naspa'];
 
       // Set time quantities
       var time_min   = 1;
@@ -383,6 +383,10 @@
           } else if (dataset_selected == 'lmr') {
               var versions_available   = ['2_0_0','2_1_0'];
               var variables_available  = ['tas','precip'];
+              var quantities_available = ['annual'];
+          } else if (dataset_selected == 'presto2k') {
+              var versions_available   = ['0_2_0_r1','0_2_0_r2','0_2_0_r3','0_2_0_r4','0_2_0_r5','0_1_0_r1'];
+              var variables_available  = ['tas'];
               var quantities_available = ['annual'];
           } else if (dataset_selected == 'lmr_seasonal') {
               var versions_available   = ['1_0_0'];
