@@ -1,3 +1,22 @@
 /* your styles go here */
-/* Presto globe logo in the navbar */
-.navbar-brand img { height: 60px; width: auto; }
+
+/* Navbar brand: small globe plus the name, so the menu bar stays compact */
+.navbar-brand { display: flex; align-items: center; gap: .6rem; padding: .55rem 0; }
+.navbar-brand img { height: 40px; width: auto; }
+.navbar-brand .brand-text {
+  font-weight: 700; font-size: 1.1rem; letter-spacing: .12em;
+  text-transform: uppercase; color: #333;
+}
+
+/* Home page banner carries the full logo */
+.hero-logo { width: 220px; max-width: 60vw; height: auto;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,.35)); }
+.hero-tagline { font-size: 1.35rem; text-shadow: 0 1px 4px rgba(0,0,0,.5); }
+
+/* Page-title bars: keep the breadcrumb legible over the patterned background */
+.bg-pentagon .breadcrumb { background: rgba(255,255,255,.85); padding: .35rem .8rem;
+  border-radius: 999px; display: inline-flex; float: right; }
+@media (max-width: 991.98px) { .bg-pentagon .breadcrumb { float: none; } }
+
+/* Justified text leaves large gaps between words in narrow columns */
+p[align="justify"] { text-align: left !important; }
