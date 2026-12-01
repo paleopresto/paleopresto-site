@@ -199,7 +199,7 @@
       <header class="nav-holder make-sticky">
         <div class="navbar navbar-light bg-white navbar-expand-lg py-0" id="navbar">
           <div class="container py-3 py-lg-0 px-lg-0">
-            <!-- Navbar brand--><a class="navbar-brand" href="/"><img class="d-none d-md-inline-block" src="img/logo.png" alt="Universal logo"><img class="d-inline-block d-md-none" src="img/logo-small.png" alt="Universal logo"><span class="sr-only">Universal - go to homepage</span></a> <!-- TODO: Update the logo. -->
+            <!-- Navbar brand--><a class="navbar-brand" href="/"><img class="d-none d-md-inline-block" src="img/presto_logo_nav.png" alt="Presto logo"><img class="d-inline-block d-md-none" src="img/presto_logo_nav.png" alt="Presto logo"><span class="sr-only">Presto - go to homepage</span></a>
             <!-- Navbar toggler-->
             <button class="navbar-toggler text-primary border-primary" type="button" data-bs-toggle="collapse" data-bs-target="#navigationCollapse" aria-controls="navigationCollapse" aria-expanded="false" aria-label="Toggle navigation"><span class="sr-only">Toggle navigation</span><i class="fas fa-align-justify"></i></button>
             <!-- Collapsed Navigation    -->
@@ -286,7 +286,7 @@
       // Set the initial datasets
       var dataset1 = 'lmr';
       var dataset2 = 'phyda';
-      var datasets_available = ['lmr','lmr_seasonal','phyda','neukom2019','nada','owda','mada','sada','anzda','erda','mxda','naspa'];
+      var datasets_available = ['lmr','presto2k','lmr_seasonal','phyda','neukom2019','nada','owda','mada','sada','anzda','erda','mxda','naspa'];
 
       // Set time quantities
       var time_min   = 1;
@@ -383,6 +383,10 @@
           } else if (dataset_selected == 'lmr') {
               var versions_available   = ['2_0_0','2_1_0'];
               var variables_available  = ['tas','precip'];
+              var quantities_available = ['annual'];
+          } else if (dataset_selected == 'presto2k') {
+              var versions_available   = ['0_2_0_r1','0_2_0_r2','0_2_0_r3','0_2_0_r4','0_2_0_r5','0_1_0_r1'];
+              var variables_available  = ['tas'];
               var quantities_available = ['annual'];
           } else if (dataset_selected == 'lmr_seasonal') {
               var versions_available   = ['1_0_0'];
