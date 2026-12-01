@@ -75,7 +75,7 @@
                 <a class="nav-link" href="custom.html">Custom</a>
                 <a class="nav-link" href="analysis.html">Analysis</a>
                 <a class="nav-link" href="education.html">Education</a>
-                <a class="nav-link" href="about.html">About Us</a>
+                <a class="nav-link" href="about.html">About</a>
               </ul>
             </div>
           </div>
@@ -86,13 +86,13 @@
             <div class="container py-3">
             <div class="row d-flex align-items-center gy-4">
                 <div class="col-md-7">
-                <h1 class="h2 mb-0 text-uppercase">About us</h1>
+                <h1 class="h2 mb-0 text-uppercase">About</h1>
                 </div>
                 <div class="col-md-5">
                 <!-- Breadcrumb-->
                 <ol class="text-sm justify-content-start justify-content-lg-end mb-0 breadcrumb undefined">
                     <li class="breadcrumb-item"><a class="text-uppercase" href="/">Home</a></li>
-                    <li class="breadcrumb-item text-uppercase active">About us</li>
+                    <li class="breadcrumb-item text-uppercase active">About</li>
                 </ol>
                 </div>
             </div>
@@ -104,7 +104,10 @@
       <section class="py-5">
         <div class="container py-4">
           <header class="mb-5">
-            <h2 class="text-uppercase lined mb-4">About Presto</h2>
+            <nav class="about-nav mb-5" aria-label="On this page">
+              <a href="#what">What Presto does</a><a href="#platform">The platform</a><a href="#outreach">Education and outreach</a><a href="#team">Team</a><a href="#funding">Funding</a><a href="#contact">Contact</a>
+            </nav>
+            <h2 class="text-uppercase lined mb-4" id="what">What Presto does</h2>
             <p class="lead">Paleoclimate reconstructions are among the most widely used scientific products from the paleoclimate community. They constitute statistical inference based on thousands of field and laboratory measurements: a single chart like the "Hockey Stick" temperature reconstruction of the past 1,000 years synthesizes what is known about past climate variations in a form that is easily digestible within and beyond the geosciences: in climate science of course, but also the paleogeosciences at large, and even in the social and life sciences. However, such reconstructions are infrequently updated and commonly lag many years behind the latest data and methods. Until recently, the lack of a central clearinghouse also made them difficult to find. Finally, paleoclimate reconstructions involve potentially many subjective choices that have not been exhaustively explored, and are opaque to most users. Presto, an NSF-funded project, was built to address these problems. This website is part of that project, focusing on:</p>
             <ol class="lead">
               <li><strong>Update:</strong> rerun published reconstructions with their original methods on newly available data, from versioned compilations that follow the selection criteria of the published syntheses.</li>
@@ -115,7 +118,7 @@
 
             <figure class="my-4"><img class="img-fluid" src="img/presto_platform.png" alt="Diagram of the Presto platform: proxy data and user parameters flow through selection, reconstruction, uncertainty quantification and visualization to a web front end used by researchers, educators and the public, built on data standards, open code, containers and GitHub Actions."><figcaption class="text-sm text-muted mt-2">The Presto platform (McKay et al., submitted to <i>Climate of the Past</i>).</figcaption></figure>
 
-            <h3 class="text-uppercase mb-4">Key Components</h3>
+            <h2 class="text-uppercase lined mb-4 mt-5" id="platform">The platform</h2>
             <h4 class="text-uppercase mb-4">Data</h4>
             <p class="lead">We have developed <a href="https://lipdverse.org/" target="_blank" rel="noopener noreferrer">lipdverse.org</a> as a source of version-controlled paleoclimate datasets that supplies data to Presto reconstruction algorithms. LiPDverse hosts more than 7,000 datasets in the Linked PaleoData (LiPD) format, including the community compilations from which the Presto compilations (<a href="https://lipdverse.org/Presto2k/" target="_blank" rel="noopener noreferrer">Presto2k</a> and <a href="https://lipdverse.org/Presto12k/" target="_blank" rel="noopener noreferrer">Presto12k</a>) are drawn. Please explore <a href="https://lipdverse.org/" target="_blank" rel="noopener noreferrer">lipdverse.org</a> for a user-friendly portal to find, visualize, and download proxy data sets. lipdverse is open access and broadly useful beyond the Presto project, contributing to data and methodological transparency and open science.</p>
             <h4 class="text-uppercase mb-4">Recommender system</h4>
@@ -133,33 +136,17 @@
             </ul>
             <h4 class="text-uppercase mb-4">Front End</h4>
             <p class="lead">This website is a front end that provides ready access to reconstructions and data visualization.</p>
-            <h4 class="text-uppercase mb-4">Education and outreach</h4>
+            <h2 class="text-uppercase lined mb-4 mt-5" id="outreach">Education and outreach</h2>
             <p class="lead">On 2&ndash;4 June 2026 we hosted a workshop at the University of Southern California's Information Sciences Institute that trained 13 researchers, from paleoclimatology to archaeology and animal science, to design and run their own reconstructions with the Custom Reconstruction Engine. We have also developed <a href="education.html">K-12 lessons</a> that use Presto to explore climate history with middle school students, and we're working to develop resources for K-12 and tribal college teachers in Northern Arizona, and design and offer one-day educational workshops for teachers throughout the region. The workshop will be centered around familiarizing teachers with Presto, including how to use the platform to explore case-studies that place key historical junctures in the context of environmental change.</p>
             <h4 class="text-uppercase mb-4">More about this site</h4>
             <p class="lead">This site is being developed to share paleoclimate reconstructions. Code to process data and generate figures can be found at our <a href="https://github.com/michaelerb/paleopresto" target="_blank" rel="noopener noreferrer">Github Repository</a>.</p>
             <h4 class="text-uppercase mb-4">Our Charter</h4>
             <p class="lead">Development of the Presto project is overseen by the Executive Committee according to our charter, <a href="img/PReSto Charter.pdf" download>found here</a>.</p>
-            <div class="row">
-              <div class="col-md-10">
-              <h3 class="text-uppercase mb-4">Contact</h3>
-              <p class="lead">If you have feedback about this site, please contact Michael Erb at <a href="mailto:michael.erb@nau.edu" target="_blank" rel="noopener noreferrer">michael.erb@nau.edu</a>.</p>
-              </div>
-            </div>
-            <div class="row">
-              <div class="col-md-10">
-              <h3 class="text-uppercase mb-4">Funding</h3>
-              <p class="lead">This material is based upon work supported by the National Science Foundation under Grant Nos. <a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=1948746" target="_blank" rel="noopener noreferrer">EAR-1948746</a> and <a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=1948822" target="_blank" rel="noopener noreferrer">EAR-1948822</a>. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the authors and do not necessarily reflect the views of the National Science Foundation.</p>
-              <p class="lead">This project also expands upon the foundations built by earlier NSF grants: <a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=1347221" target="_blank" rel="noopener noreferrer">Grant No. EAR-1347221</a> and <a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=1541029" target="_blank" rel="noopener noreferrer">Grant No. ICER-1541029</a></p>
-              </div>
-              <div class="col-md-2">
-                <div class="col-lg-4 col-md-6 text-center"><a href="https://www.nsf.gov/" target="_blank" rel="noopener noreferrer"><img src="img/NSF_Official_logo_High_Res_1200ppi_smaller2.png" alt="NSF logo"></a>
-              </div>
-            </div>
             </header>
         </div>
         <div class="container py-4">
           <header class="mb-5">
-            <h2 class="lined text-uppercase">Meet our team</h2>
+            <h2 class="lined text-uppercase" id="team">Team</h2>
           </header>
           <div class="row gy-4">
             <!-- Team member  -->
@@ -228,6 +215,24 @@
               <p class="small small text-gray-600">Manager at the Institute for Tribal Environmental Professionals at NAU</p>
             </div>
           </div>
+        </div>
+        <div class="container py-4">
+            <div class="row">
+              <div class="col-md-10">
+              <h2 class="text-uppercase lined mb-4" id="funding">Funding</h2>
+              <p class="lead">This material is based upon work supported by the National Science Foundation under Grant Nos. <a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=1948746" target="_blank" rel="noopener noreferrer">EAR-1948746</a> and <a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=1948822" target="_blank" rel="noopener noreferrer">EAR-1948822</a>. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the authors and do not necessarily reflect the views of the National Science Foundation.</p>
+              <p class="lead">This project also expands upon the foundations built by earlier NSF grants: <a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=1347221" target="_blank" rel="noopener noreferrer">Grant No. EAR-1347221</a> and <a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=1541029" target="_blank" rel="noopener noreferrer">Grant No. ICER-1541029</a></p>
+              </div>
+              <div class="col-md-2">
+                <div class="col-lg-4 col-md-6 text-center"><a href="https://www.nsf.gov/" target="_blank" rel="noopener noreferrer"><img src="img/NSF_Official_logo_High_Res_1200ppi_smaller2.png" alt="NSF logo"></a>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-10">
+              <h2 class="text-uppercase lined mb-4" id="contact">Contact</h2>
+              <p class="lead">If you have feedback about this site, please contact Michael Erb at <a href="mailto:michael.erb@nau.edu" target="_blank" rel="noopener noreferrer">michael.erb@nau.edu</a>.</p>
+              </div>
+            </div>
         </div>
       </section>
       <!-- END-->

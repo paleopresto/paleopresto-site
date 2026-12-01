@@ -75,7 +75,7 @@
                 <a class="nav-link" href="custom.html">Custom</a>
                 <a class="nav-link" href="analysis.html">Analysis</a>
                 <a class="nav-link" href="education.html">Education</a>
-                <a class="nav-link" href="about.html">About Us</a>
+                <a class="nav-link" href="about.html">About</a>
               </ul>
             </div>
           </div>
@@ -92,7 +92,7 @@
                 <!-- Breadcrumb-->
                 <ol class="text-sm justify-content-start justify-content-lg-end mb-0 breadcrumb undefined">
                     <li class="breadcrumb-item"><a class="text-uppercase" href="index.html">Home</a></li>
-                    <li class="breadcrumb-item text-uppercase active">The Holocene</li>
+                    <li class="breadcrumb-item text-uppercase active">The Holocene and LGM</li>
                 </ol>
                 </div>
             </div>
@@ -112,11 +112,20 @@
             <div class="col-md-6">
               <center>
                 <!-- <p class="h3 mb-0 text-uppercase">Overview figure</p> -->
-                <img id="overview_fig" style="padding:10px" src="images/overview/overview_daholocene_v1_0_0_tas_annual.png" alt="Overview figure" width="100%">
+                <img id="overview_fig" style="padding:10px" src="images/overview/overview_presto12k_da_v0_2_0_tas_annual.png" alt="Overview figure" width="100%">
                 <p><i>Reconstructed temperature - global mean (line, with shading for 95% ensemble range) and zonal mean (colors) relative to 0-1 ka.</i></p>
-                <button class="btn btn-info" onclick="document.getElementById('overview_fig').src='images/overview/overview_daholocene_v1_0_0_tas_annual.png'">Holocene DA</button>
-                <button class="btn btn-info" onclick="document.getElementById('overview_fig').src='images/overview/overview_lgmr_v1_0_0_tas_annual.png'">LGMR</button>
-                <button class="btn btn-info" onclick="document.getElementById('overview_fig').src='images/overview/overview_kaufman2020_v1_0_0_tas_annual.png'">Kaufman et al., 2020</button>
+                <div class="overview-buttons"><button class="btn overview-btn active" onclick="showOverview(this, 'images/overview/overview_presto12k_da_v0_2_0_tas_annual.png')">Presto12k-DA</button>
+                <button class="btn overview-btn" onclick="showOverview(this, 'images/overview/overview_daholocene_v1_0_0_tas_annual.png')">Holocene DA</button>
+                <button class="btn overview-btn" onclick="showOverview(this, 'images/overview/overview_presto12k_multimethod_v0_2_0_tas_annual.png')">Presto12k-MultiMethod</button>
+                <button class="btn overview-btn" onclick="showOverview(this, 'images/overview/overview_kaufman2020_v1_0_0_tas_annual.png')">Kaufman et al., 2020</button>
+                <button class="btn overview-btn" onclick="showOverview(this, 'images/overview/overview_lgmr_v1_0_0_tas_annual.png')">LGMR</button></div>
+                <script>
+                function showOverview(btn, src) {
+                  document.getElementById('overview_fig').src = src;
+                  btn.parentNode.querySelectorAll('.overview-btn').forEach(function (b) { b.classList.remove('active'); });
+                  btn.classList.add('active');
+                }
+                </script>
               </center>
             </div>
           </div>
@@ -128,7 +137,7 @@
               <p class="text-left"><img class="rounded-circle img-fluid" style="float:left;padding:20px;width:200px;height:200px" src="img/initials_daholocene.jpg" alt=""></p>
             </div>
             <div class="col-md-10">
-              <h2 class="h1">Holocene Reconstruction</h2>
+              <h2 class="h1" id="holocene-reconstruction">Holocene Reconstruction</h2>
               <p>The <strong>Holocene Reconstruction</strong> uses a data assimilation method to combine information from proxies and models. Proxies provide point data while model covariances infer unknown data based on available data. The result is a spatially complete temperature reconstruction. <strong>Proxies used:</strong> Temperature 12k proxy database, version 1.0.2 (<a href="https://lipdverse.org/Temp12k/1_0_2/" target="_blank" rel="noopener noreferrer">browse at LiPDverse</a>). <strong>Models used:</strong> TraCE-21ka and a HadCM3 transient deglacial simulation.</p>
               <a class="btn btn-primary" href="visualizer.html?dataset=daholocene">Visualizer</a>
               <a class="btn btn-secondary" href="https://cp.copernicus.org/articles/18/2599/2022/" target="_blank" rel="noopener noreferrer">Paper</a>
@@ -143,7 +152,8 @@
               <p class="text-left"><img class="rounded-circle img-fluid" style="float:left;padding:20px;width:200px;height:200px" src="img/initials_presto_daholocene.jpg" alt=""></p>
             </div>
             <div class="col-md-10">
-              <h2 class="h1">Presto12k-DA</h2>
+              <h2 class="h1" id="presto12k-da">Presto12k-DA<span class="badge presto-badge align-middle ms-3">Presto update</span></h2>
+              <p class="presto-updates">Updates: <a href="#holocene-reconstruction">Holocene Reconstruction</a> (Erb et al., 2022)</p>
               <p><strong>Presto12k-DA</strong> runs the Holocene Reconstruction's data assimilation method through Presto on an updated proxy compilation. <strong>Proxies used:</strong> Presto12k compilation, version 0.2.0, 1752 records (<a href="https://lipdverse.org/Presto12k/0_2_0/" target="_blank" rel="noopener noreferrer">browse at LiPDverse</a>). <strong>Version:</strong> v0.2.0, the version described in the Presto paper (McKay et al., submitted to <i>Climate of the Past</i>); earlier versions remain in the visualizer's menu. Released under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</p>
               <a class="btn btn-primary" href="visualizer.html?dataset=presto_daholocene">Visualizer</a>
               <a class="btn btn-secondary" href="https://github.com/paleopresto/presto-HoloceneDA-run-presto12k-0_2_0/releases/tag/recon-44211310909" target="_blank" rel="noopener noreferrer">Data</a>
@@ -173,7 +183,7 @@
               <p class="text-left"><img class="rounded-circle img-fluid" style="float:left;padding:20px;width:200px;height:200px" src="img/initials_temp12k.jpg" alt=""></p>
             </div>
             <div class="col-md-10">
-              <h2 class="h1">Temperature 12k composites</h2>
+              <h2 class="h1" id="temperature-12k">Temperature 12k composites</h2>
               <p>The <strong>Temperature 12k composites</strong> use five different proxy-only compositing techniques to compute temperature composites for six 30&deg; latitudinal bands, which are weighted by area into a global mean. <strong>Proxies used:</strong> Temperature 12k proxy database, version 1.0.0 (<a href="https://lipdverse.org/Temp12k/1_0_0/" target="_blank" rel="noopener noreferrer">browse at LiPDverse</a>). <strong>Methods used:</strong> Standard calibrated composite (SCC), dynamic calibrated composite (DCC), composite plus scale (CPS), pairwise comparison (PaiCo), and generalized additive model (GAM).</p>
               <a class="btn btn-primary" href="visualizer.html?dataset=kaufman2020">Visualizer</a>
               <a class="btn btn-secondary" href="https://www.nature.com/articles/s41597-020-0530-7" target="_blank" rel="noopener noreferrer">Paper</a>
@@ -188,7 +198,8 @@
               <p class="text-left"><img class="rounded-circle img-fluid" style="float:left;padding:20px;width:200px;height:200px" src="img/initials_presto_temp12k.jpg" alt=""></p>
             </div>
             <div class="col-md-10">
-              <h2 class="h1">Presto12k-MultiMethod</h2>
+              <h2 class="h1" id="presto12k-multimethod">Presto12k-MultiMethod<span class="badge presto-badge align-middle ms-3">Presto update</span></h2>
+              <p class="presto-updates">Updates: <a href="#temperature-12k">Temperature 12k composites</a> (Kaufman et al., 2020)</p>
               <p><strong>Presto12k-MultiMethod</strong> runs the five Temperature 12k compositing methods (SCC, DCC, CPS, PaiCo, and GAM) through Presto on an updated proxy compilation, with the same settings as the original (500 ensemble members per method, 100-year bins, anomalies from 1800&ndash;1900 CE). SCC and PaiCo were translated from MATLAB to R so that they run in an open container. <strong>Proxies used:</strong> Presto12k compilation, version 0.2.0, 1752 records (<a href="https://lipdverse.org/Presto12k/0_2_0/" target="_blank" rel="noopener noreferrer">browse at LiPDverse</a>). <strong>Version:</strong> v0.2.0, the version described in the Presto paper (McKay et al., submitted to <i>Climate of the Past</i>); earlier versions remain in the visualizer's menu. Released under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</p>
               <a class="btn btn-primary" href="visualizer.html?dataset=presto_temp12k">Visualizer</a>
               <a class="btn btn-secondary" href="https://github.com/paleopresto/presto-Temp12k-run-presto12k-0_2_0/releases/tag/recon-44211333975" target="_blank" rel="noopener noreferrer">Data</a>

@@ -20,3 +20,49 @@
 
 /* Justified text leaves large gaps between words in narrow columns */
 p[align="justify"] { text-align: left !important; }
+
+/* Banners: plain gradients instead of the triangle texture */
+.hero-banner { background: linear-gradient(135deg, #1d3646 0%, #22545c 55%, #2f7a72 100%); color: #fff; }
+.bg-pentagon { background: linear-gradient(90deg, #eef3f2 0%, #e2ecef 100%) !important;
+  border-bottom: 1px solid #d5e2e3; }
+.bg-pentagon .breadcrumb { background: transparent; padding: 0; }
+
+/* Two button styles: solid primary, outline secondary */
+.btn-secondary { --bs-btn-color: #2c8f7b; --bs-btn-bg: transparent; --bs-btn-border-color: #4fbfa8;
+  --bs-btn-hover-color: #fff; --bs-btn-hover-bg: #2c8f7b; --bs-btn-hover-border-color: #2c8f7b;
+  --bs-btn-active-color: #fff; --bs-btn-active-bg: #2c8f7b; --bs-btn-active-border-color: #2c8f7b; }
+.overview-buttons { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; }
+.overview-btn { --bs-btn-color: #2c8f7b; --bs-btn-bg: transparent; --bs-btn-border-color: #4fbfa8;
+  --bs-btn-hover-color: #fff; --bs-btn-hover-bg: #2c8f7b; --bs-btn-hover-border-color: #2c8f7b;
+  --bs-btn-active-color: #2a2a2a; --bs-btn-active-bg: #4fbfa8; --bs-btn-active-border-color: #4fbfa8; }
+.overview-btn.active { color: #2a2a2a; background: #4fbfa8; border-color: #4fbfa8; }
+
+/* Presto reconstructions: label, "updates" line and home-page cards */
+.presto-badge { background: #4fbfa8; color: #1d3646; font-size: .8rem; letter-spacing: .08em;
+  text-transform: uppercase; vertical-align: middle; }
+.presto-updates { color: #555; font-style: italic; margin-bottom: .4rem; }
+[id] { scroll-margin-top: 90px; }
+.presto-card { display: flex; flex-direction: column; gap: .35rem; height: 100%; padding: 1.2rem 1.3rem;
+  border: 1px solid #d5e2e3; border-left: 4px solid #4fbfa8; border-radius: 6px; color: #333;
+  text-decoration: none; transition: box-shadow .15s, transform .15s; }
+.presto-card:hover { box-shadow: 0 6px 18px rgba(0,0,0,.08); transform: translateY(-2px); color: #333; }
+.presto-card strong { font-size: 1.15rem; }
+.presto-card span { font-size: .95rem; color: #555; }
+.presto-card .presto-card-era { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: #2c8f7b; }
+
+/* Custom page steps */
+.step-card { height: 100%; padding: 1.4rem; border: 1px solid #d5e2e3; border-radius: 6px; background: #f7faf9; }
+.step-num { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem;
+  border-radius: 50%; background: #4fbfa8; color: #1d3646; font-weight: 700; margin-bottom: .6rem; }
+.workshop-fig { max-width: 900px; width: 100%; }
+
+/* About page in-page navigation */
+.about-nav { display: flex; flex-wrap: wrap; gap: .5rem; }
+.about-nav a { padding: .35rem .9rem; border: 1px solid #d5e2e3; border-radius: 999px; font-size: .9rem;
+  color: #2c8f7b; text-decoration: none; }
+.about-nav a:hover { background: #eef3f2; }
+
+/* The theme forces white text on every non-outline button; outline styles need it back */
+.btn.btn-secondary, .btn.overview-btn { color: #2c8f7b !important; }
+.btn.btn-secondary:hover, .btn.overview-btn:hover { color: #fff !important; }
+.btn.overview-btn.active { color: #1d3646 !important; }
