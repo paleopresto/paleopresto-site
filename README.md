@@ -338,7 +338,7 @@ The id must also be listed in the `datasets_valid` array just above the chain (a
 
 ### Generating visualization files with presto-viz
 
-[presto-viz](https://github.com/DaveEdge1/presto-viz) turns a reconstruction's NetCDF output into the files in `images/<id>/`, already named for the site when its site inputs are set. It runs three scripts: `1_format_data_daholocene_graphem.py` (detects the dataset and writes a standard NetCDF), `2_make_maps_and_ts.py` (PNGs and CSVs) and `3_make_html_file.py` (a standalone viewer page).
+[presto-viz](https://github.com/paleopresto/presto-viz) turns a reconstruction's NetCDF output into the files in `images/<id>/`, already named for the site when its site inputs are set. It runs three scripts: `1_format_data_daholocene_graphem.py` (detects the dataset and writes a standard NetCDF), `2_make_maps_and_ts.py` (PNGs and CSVs) and `3_make_html_file.py` (a standalone viewer page).
 
 #### In CI (presto run repos)
 
@@ -356,7 +356,7 @@ The October 2026 settings:
 
 ```yaml
 # presto-LMR-run-presto2k-0_1_0/.github/workflows/visualize.yml
-uses: DaveEdge1/presto-viz/.github/workflows/presto-viz-reusable.yml@main
+uses: paleopresto/presto-viz/.github/workflows/presto-viz-reusable.yml@main
 with:
   site_dataset_id: presto2k
   site_dataset_name: 'presto 2k'
